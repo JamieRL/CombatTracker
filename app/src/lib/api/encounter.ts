@@ -10,14 +10,7 @@ interface Encounter {
 	// etc...
 }
 
-interface CreateEncounterData {
-	name: string;
-	date: string;
-	notes?: string;
-	// Add other required fields for creating an encounter
-}
-
-type UpdateEncounterData = Partial<CreateEncounterData>;
+type UpdateEncounterData = Partial<Encounter>;
 
 export function encounters() {
 	// Get all encounters
@@ -31,8 +24,8 @@ export function encounters() {
 	}
 
 	// Create a new encounter
-	function create(data: CreateEncounterData): Promise<Encounter> {
-		return client.post<Encounter, CreateEncounterData>('/encounters', data);
+	function create(name: string): Promise<Encounter> {
+		return client.post<Encounter, { name: string }>('/encounters', { name });
 	}
 
 	// Update an encounter
@@ -50,6 +43,6 @@ export function encounters() {
 		show,
 		create,
 		update,
-		destroy,
+		destroy
 	};
 }

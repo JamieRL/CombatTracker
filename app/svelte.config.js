@@ -14,7 +14,8 @@ const config = {
 		adapter: adapter(),
 		alias: {
 			$database: 'src/database',
-			$lib: 'src/lib'
+			$lib: 'src/lib',
+			$components: 'src/components'
 		}
 	}
 };

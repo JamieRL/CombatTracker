@@ -1,19 +1,36 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-
+	import encounterApi from '$lib/api/encounter';
+	import TextInput from '$components/TextInput.svelte';
+	import Button from '$components/Button.svelte';
 	export let data: PageData;
 
-	function createEncounter() {
-		console.log('createEncounter');
+	let encounterName = '';
+
+	async function handleCreateEncounter() {
+		if (!encounterName.length) {
+			return;
+		}
+
+		const encounter = await encounterApi.create(encounterName);
+
+		// append new encounter to the list
+		data.encounters.push(encounter);
 	}
 </script>
 
 <div class="flex flex-col items-center justify-between p-10">
 	<h1 class="mb-5 text-2xl font-bold">Encounters</h1>
 
-	<button class="mb-10 rounded-sm bg-red-500 p-2 text-white" on:click={createEncounter}>
-		New Encounter
-	</button>
+	<Button
+		text="New Encounter"
+		on:click={handleCreateEncounter}
+	/>
+
+	<TextInput
+		placeholder="Encounter Name"
+		bind:value={encounterName}
+	/>
 
 	<ul class="flex flex-col gap-2">
 		{#each data.encounters as encounter}
